@@ -1,0 +1,137 @@
+/* WRAPPER */
+.dashboard-wrapper {
+  display: flex;
+  min-height: 100vh;
+  background: #050505;
+  color: white;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 220px;
+  background: #000;
+  border-right: 1px solid #111;
+  padding: 20px;
+}
+
+.sidebar-title {
+  color: #3b82f6;
+  margin-bottom: 20px;
+}
+
+.sidebar-item {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  background: transparent;
+  border: 1px solid #222;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.sidebar-item:hover {
+  background: #111;
+}
+
+/* MAIN */
+.dashboard-main {
+  flex: 1;
+  padding: 20px;
+}
+
+/* STATUS BAR */
+.status-bar {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+/* STATUS BUTTON */
+.status-card {
+  flex: 1;
+  padding: 15px;
+  border-radius: 10px;
+  background: #000;
+  border: 1px solid #222;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.3s;
+}
+
+.status-card span {
+  background: #111;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+/* ACTIVE */
+.status-card.active {
+  border-color: #3b82f6;
+  box-shadow: 0 0 10px #3b82f6;
+}
+
+/* CONTENT */
+.dashboard-content {
+  background: #000;
+  padding: 20px;
+  border: 1px solid #111;
+  border-radius: 10px;
+}
+/* =========================
+   🎯 STATUS COLORS
+========================= */
+
+/* Pendentes (azul) */
+.status-card.pending {
+  border-color: #2563eb;
+}
+
+.status-card.pending.active {
+  box-shadow: 0 0 12px #2563eb;
+}
+
+/* Em andamento (amarelo) */
+.status-card.progress {
+  border-color: #eab308;
+}
+
+.status-card.progress.active {
+  box-shadow: 0 0 12px #eab308;
+}
+
+/* Finalizadas (verde) */
+.status-card.done {
+  border-color: #22c55e;
+}
+
+.status-card.done.active {
+  box-shadow: 0 0 12px #22c55e;
+}
+
+/* Problemas (vermelho) */
+.status-card.problem {
+  border-color: #ef4444;
+}
+
+.status-card.problem.active {
+  box-shadow: 0 0 12px #ef4444;
+}
+
+
+/* =========================
+   📌 SIDEBAR MELHORIAS
+========================= */
+
+.sidebar-item {
+  text-align: left;
+  font-size: 14px;
+}
+
+.sidebar-item:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 0 6px rgba(59, 130, 246, 0.4);
+}

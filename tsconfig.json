@@ -13,14 +13,22 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "incremental": true,
+
+    /* 🔧 necessário para alias */
+    "baseUrl": ".",
+
+    "paths": {
+      "@/*": ["./*"]
+    },
+
+    /* 🔕 silenciar aviso */
+    "ignoreDeprecations": "6.0",
+
     "plugins": [
       {
         "name": "next"
       }
-    ],
-    "paths": {
-      "@/*": ["./*"]
-    }
+    ]
   },
   "include": [
     "next-env.d.ts",
