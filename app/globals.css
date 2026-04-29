@@ -1,40 +1,78 @@
 @import "tailwindcss";
 
 /* =========================
-   🌐 ROOT - BRAND SYSTEM
+   GRID BACKGROUND
+========================= */
+
+.grid-background {
+  position: relative;
+
+  background-color: #000;
+}
+
+.grid-background::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(255,255,255,0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,0.035) 1px,
+      transparent 1px
+    );
+
+  background-size: 42px 42px;
+
+  pointer-events: none;
+
+  opacity: 0.55;
+}
+/* =========================
+   ROOT - BRAND SYSTEM
 ========================= */
 :root {
   --background: #050505;
   --foreground: #e5e5e5;
 
-  /* Primary colors */
   --primary-blue: #3b82f6;
   --primary-red: #ef4444;
 
-  /* Neon glow */
-  --glow-blue: 0 0 12px #3b82f6, 0 0 24px #3b82f6;
-  --glow-red: 0 0 12px #ef4444, 0 0 24px #ef4444;
+  --glow-blue:
+    0 0 12px #3b82f6,
+    0 0 24px #3b82f6;
 
-  /* Borders / surfaces */
+  --glow-red:
+    0 0 12px #ef4444,
+    0 0 24px #ef4444;
+
   --border-color: #1f1f1f;
+
   --card-bg: rgba(0, 0, 0, 0.75);
 
-  /* Gradients */
-  --gradient-main: linear-gradient(90deg, #2563eb, #dc2626);
+  --gradient-main:
+    linear-gradient(90deg, #2563eb, #dc2626);
 }
 
 /* =========================
-   🎨 TAILWIND BRIDGE
+   TAILWIND BRIDGE
 ========================= */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 /* =========================
-   🌙 DARK MODE DEFAULT
+   DARK MODE DEFAULT
 ========================= */
 @media (prefers-color-scheme: dark) {
   :root {
@@ -44,92 +82,359 @@
 }
 
 /* =========================
-   🧠 BASE BODY
+   BASE BODY
 ========================= */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: radial-gradient(circle at center, #0a0a0a, #000000);
+  background:
+    radial-gradient(
+      circle at center,
+      #0a0a0a 0%,
+      #000000 100%
+    );
+
   color: var(--foreground);
+
   font-family: Arial, Helvetica, sans-serif;
+
   overflow-x: hidden;
+
+  min-height: 100vh;
+
+  position: relative;
 }
 
 /* =========================
-   ⚡ CYBER GRID BACKGROUND
+   CYBER GRID BACKGROUND
 ========================= */
 body::before {
   content: "";
+
   position: fixed;
+
   inset: 0;
-  background-image: 
-    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+
+  background-image:
+    linear-gradient(
+      rgba(255,255,255,0.03) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,0.03) 1px,
+      transparent 1px
+    );
+
   background-size: 40px 40px;
+
   pointer-events: none;
+
   z-index: 0;
 }
 
 /* =========================
-   🧩 CARD / CONTAINER
+   CARD / CONTAINER
 ========================= */
 .kranium-card {
   background: var(--card-bg);
+
   border: 1px solid var(--border-color);
+
   backdrop-filter: blur(12px);
-  box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+
+  box-shadow:
+    0 0 30px rgba(0, 0, 0, 0.8);
 }
 
 /* =========================
-   🔵 TEXT EFFECTS
+   TEXT EFFECTS
 ========================= */
 .text-glow-blue {
   color: var(--primary-blue);
+
   text-shadow: var(--glow-blue);
 }
 
 .text-glow-red {
   color: var(--primary-red);
+
   text-shadow: var(--glow-red);
 }
 
 /* =========================
-   🔘 BUTTONS
+   BUTTONS
 ========================= */
 .btn-primary {
   background: var(--gradient-main);
+
   color: white;
-  transition: 0.3s;
+
+  transition:
+    opacity 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
 }
 
 .btn-primary:hover {
-  opacity: 0.9;
-  box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+  opacity: 0.92;
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 0 12px rgba(59,130,246,0.35),
+    0 0 20px rgba(239,68,68,0.35);
 }
 
 /* =========================
-   🧾 INPUTS
+   INPUTS
 ========================= */
 .input-kranium {
-  background: #000;
+  background: rgba(0, 0, 0, 0.92);
+
   border: 1px solid #333;
+
   color: white;
-  transition: 0.3s;
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .input-kranium:focus {
   border-color: var(--primary-blue);
+
   box-shadow: var(--glow-blue);
+
   outline: none;
 }
 
 /* =========================
-   ⚡ ANIMATION (NEON PULSE)
+   ANIMATIONS
 ========================= */
 @keyframes neonPulse {
-  0% { opacity: 0.6; }
-  50% { opacity: 1; }
-  100% { opacity: 0.6; }
+  0% {
+    opacity: 0.65;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.65;
+  }
 }
 
 .neon-pulse {
   animation: neonPulse 2s infinite;
+}
+
+/* =========================
+   SVG HERO
+========================= */
+.neon-title-svg {
+  width: clamp(280px, 48vw, 520px);
+
+  overflow: visible;
+
+  z-index: 5;
+}
+
+/* =========================
+   TEXTO CURVO
+========================= */
+.neon-title-svg text {
+  fill: #ffffff;
+
+  letter-spacing: 6px;
+
+  filter:
+    drop-shadow(0 0 6px rgba(255,255,255,0.9))
+    drop-shadow(0 0 12px rgba(59,130,246,0.9))
+    drop-shadow(0 0 28px rgba(239,68,68,0.55));
+
+  animation:
+    heroGlow 4s ease-in-out infinite;
+}
+
+/* =========================
+   SUBTITLE
+========================= */
+.hero-subtitle {
+  margin-top: -24px;
+
+  font-size: clamp(1rem, 2vw, 1.5rem);
+
+  color: rgba(255,255,255,0.82);
+
+  letter-spacing: 1px;
+
+  text-shadow:
+    0 0 10px rgba(239,68,68,0.7),
+    0 0 18px rgba(239,68,68,0.35);
+}
+
+/* =========================
+   SOFT NEON ANIMATION
+========================= */
+@keyframes neonPulseSoft {
+
+  0% {
+    opacity: 0.88;
+
+    filter:
+      drop-shadow(0 0 3px rgba(59,130,246,0.8))
+      drop-shadow(0 0 8px rgba(239,68,68,0.35));
+  }
+
+  50% {
+    opacity: 1;
+
+    filter:
+      drop-shadow(0 0 7px rgba(59,130,246,1))
+      drop-shadow(0 0 16px rgba(239,68,68,0.6));
+  }
+
+  100% {
+    opacity: 0.88;
+
+    filter:
+      drop-shadow(0 0 3px rgba(59,130,246,0.8))
+      drop-shadow(0 0 8px rgba(239,68,68,0.35));
+  }
+}
+
+/* =========================
+   RESPONSIVE ADJUSTMENTS
+========================= */
+@media (max-width: 768px) {
+
+  .neon-hero {
+    width: 94vw;
+
+    padding:
+      20px
+      16px;
+
+    border-radius: 14px;
+  }
+
+  .neon-subtitle {
+    margin-top: -6px;
+
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .neon-title-svg text {
+    letter-spacing: 3px;
+  }
+
+  .neon-subtitle {
+    font-size: 0.95rem;
+  }
+}
+
+
+/* =========================
+    LUZES DIFUSAS - HERO
+========================= */
+
+.hero-light-blue {
+  position: absolute;
+
+  width: 700px;
+  height: 700px;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-55%, -50%);
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(59,130,246,0.16) 0%,
+      transparent 70%
+    );
+
+  filter: blur(80px);
+
+  pointer-events: none;
+
+  z-index: 1;
+}
+.hero-light-red {
+  position: absolute;
+
+  width: 700px;
+  height: 700px;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-45%, -50%);
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(239,68,68,0.12) 0%,
+      transparent 70%
+    );
+
+  filter: blur(100px);
+
+  pointer-events: none;
+
+  z-index: 1;
+}
+
+/* =========================
+    HERO GLOW ANIMATION
+========================= */
+@keyframes heroGlow {
+
+  0% {
+    opacity: 0.88;
+
+    filter:
+      drop-shadow(0 0 5px rgba(255,255,255,0.9))
+      drop-shadow(0 0 10px rgba(59,130,246,0.8))
+      drop-shadow(0 0 20px rgba(239,68,68,0.4));
+  }
+
+  50% {
+    opacity: 1;
+
+    filter:
+      drop-shadow(0 0 10px rgba(255,255,255,1))
+      drop-shadow(0 0 20px rgba(59,130,246,1))
+      drop-shadow(0 0 40px rgba(239,68,68,0.7));
+  }
+
+  100% {
+    opacity: 0.88;
+
+    filter:
+      drop-shadow(0 0 5px rgba(255,255,255,0.9))
+      drop-shadow(0 0 10px rgba(59,130,246,0.8))
+      drop-shadow(0 0 20px rgba(239,68,68,0.4));
+  }
+}
+.hero-clean {
+  position: relative;
+
+  min-height: 100vh;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(10,10,10,1) 0%,
+      rgba(0,0,0,1) 100%
+    );
 }

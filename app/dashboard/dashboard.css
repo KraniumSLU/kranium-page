@@ -1,137 +1,488 @@
-/* WRAPPER */
+/* =========================
+   DASHBOARD WRAPPER
+========================= */
+
 .dashboard-wrapper {
   display: flex;
   min-height: 100vh;
-  background: #050505;
+
+  background-color: #050505;
+
   color: white;
+
+  position: relative;
+
+  overflow: hidden;
 }
 
-/* SIDEBAR */
-.sidebar {
-  width: 220px;
-  background: #000;
-  border-right: 1px solid #111;
-  padding: 20px;
+/* GRID CYBER */
+.dashboard-wrapper::before {
+  content: "";
+
+  position: fixed;
+
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(255,255,255,0.03) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,0.03) 1px,
+      transparent 1px
+    );
+
+  background-size: 36px 36px;
+
+  pointer-events: none;
+
+  opacity: 0.45;
+
+  z-index: 0;
 }
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+  position: relative;
+  z-index: 2;
+
+  width: 260px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0,0,0,0.92),
+      rgba(5,5,5,0.96)
+    );
+
+  border-right:
+    1px solid rgba(255,255,255,0.06);
+
+  backdrop-filter: blur(10px);
+
+  padding: 24px 18px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* LOGO */
 
 .sidebar-title {
-  color: #3b82f6;
-  margin-bottom: 20px;
+  font-size: 1.6rem;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+  margin-bottom: 30px;
+
+  color: #ffffff;
+
+  text-shadow:
+    0 0 8px rgba(59,130,246,0.8),
+    0 0 18px rgba(59,130,246,0.4);
 }
 
+/* NAV */
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* BUTTONS */
+
 .sidebar-item {
-  display: block;
+  position: relative;
+
   width: 100%;
-  padding: 10px;
-  margin-bottom: 10px;
-  background: transparent;
-  border: 1px solid #222;
-  color: white;
+
+  padding: 14px 16px;
+
+  border-radius: 12px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,0.02),
+      rgba(255,255,255,0.01)
+    );
+
+  border:
+    1px solid rgba(255,255,255,0.06);
+
+  color: rgba(255,255,255,0.88);
+
+  font-size: 0.95rem;
+
+  text-align: left;
+
   cursor: pointer;
-  transition: 0.3s;
+
+  overflow: hidden;
+
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* HOVER EFFECT */
+
+.sidebar-item::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(59,130,246,0.12),
+      transparent
+    );
+
+  opacity: 0;
+
+  transition: opacity 0.3s ease;
 }
 
 .sidebar-item:hover {
-  background: #111;
+  transform: translateX(3px);
+
+  border-color: rgba(59,130,246,0.45);
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(59,130,246,0.08),
+      rgba(255,255,255,0.02)
+    );
+
+  box-shadow:
+    0 0 10px rgba(59,130,246,0.12);
 }
 
-/* MAIN */
-.dashboard-main {
-  flex: 1;
-  padding: 20px;
+.sidebar-item:hover::before {
+  opacity: 1;
 }
 
-/* STATUS BAR */
-.status-bar {
-  display: flex;
-  gap: 16px;
-  margin-bottom: 20px;
-}
-
-/* STATUS BUTTON */
-.status-card {
-  flex: 1;
-  padding: 15px;
-  border-radius: 10px;
-  background: #000;
-  border: 1px solid #222;
-  cursor: pointer;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  transition: 0.3s;
-}
-
-.status-card span {
-  background: #111;
-  padding: 4px 10px;
-  border-radius: 6px;
-}
-
-/* ACTIVE */
-.status-card.active {
-  border-color: #3b82f6;
-  box-shadow: 0 0 10px #3b82f6;
-}
-
-/* CONTENT */
-.dashboard-content {
-  background: #000;
-  padding: 20px;
-  border: 1px solid #111;
-  border-radius: 10px;
-}
 /* =========================
-   🎯 STATUS COLORS
+   MAIN
 ========================= */
 
-/* Pendentes (azul) */
+.dashboard-main {
+  position: relative;
+  z-index: 2;
+
+  flex: 1;
+
+  padding: 28px;
+}
+
+/* =========================
+   STATUS BAR
+========================= */
+
+.status-bar {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+
+  gap: 18px;
+
+  margin-bottom: 26px;
+}
+
+/* =========================
+   STATUS CARD
+========================= */
+
+.status-card {
+  position: relative;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 18px 20px;
+
+  border-radius: 16px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0,0,0,0.82),
+      rgba(8,8,8,0.96)
+    );
+
+  border:
+    1px solid rgba(255,255,255,0.08);
+
+  backdrop-filter: blur(8px);
+
+  overflow: hidden;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* INTERNAL GLOW */
+
+.status-card::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  opacity: 0.12;
+
+  transition: opacity 0.3s ease;
+}
+
+/* HOVER */
+
+.status-card:hover {
+  transform: translateY(-2px);
+}
+
+/* COUNTER */
+
+.status-card span {
+  min-width: 38px;
+
+  height: 38px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 10px;
+
+  background: rgba(255,255,255,0.05);
+
+  border:
+    1px solid rgba(255,255,255,0.06);
+
+  font-weight: 600;
+
+  font-size: 0.95rem;
+}
+
+/* =========================
+   STATUS COLORS
+========================= */
+
+/* PENDING */
+
 .status-card.pending {
-  border-color: #2563eb;
+  border-color: rgba(37,99,235,0.45);
+}
+
+.status-card.pending::before {
+  background:
+    radial-gradient(
+      circle at left,
+      rgba(37,99,235,0.35),
+      transparent 70%
+    );
 }
 
 .status-card.pending.active {
-  box-shadow: 0 0 12px #2563eb;
+  box-shadow:
+    0 0 18px rgba(37,99,235,0.45);
+
+  border-color: #2563eb;
 }
 
-/* Em andamento (amarelo) */
+/* PROGRESS */
+
 .status-card.progress {
-  border-color: #eab308;
+  border-color: rgba(234,179,8,0.45);
+}
+
+.status-card.progress::before {
+  background:
+    radial-gradient(
+      circle at left,
+      rgba(234,179,8,0.28),
+      transparent 70%
+    );
 }
 
 .status-card.progress.active {
-  box-shadow: 0 0 12px #eab308;
+  box-shadow:
+    0 0 18px rgba(234,179,8,0.35);
+
+  border-color: #eab308;
 }
 
-/* Finalizadas (verde) */
+/* DONE */
+
 .status-card.done {
-  border-color: #22c55e;
+  border-color: rgba(34,197,94,0.45);
+}
+
+.status-card.done::before {
+  background:
+    radial-gradient(
+      circle at left,
+      rgba(34,197,94,0.28),
+      transparent 70%
+    );
 }
 
 .status-card.done.active {
-  box-shadow: 0 0 12px #22c55e;
+  box-shadow:
+    0 0 18px rgba(34,197,94,0.35);
+
+  border-color: #22c55e;
 }
 
-/* Problemas (vermelho) */
+/* PROBLEM */
+
 .status-card.problem {
-  border-color: #ef4444;
+  border-color: rgba(239,68,68,0.45);
+}
+
+.status-card.problem::before {
+  background:
+    radial-gradient(
+      circle at left,
+      rgba(239,68,68,0.28),
+      transparent 70%
+    );
 }
 
 .status-card.problem.active {
-  box-shadow: 0 0 12px #ef4444;
-}
+  box-shadow:
+    0 0 18px rgba(239,68,68,0.4);
 
+  border-color: #ef4444;
+}
 
 /* =========================
-   📌 SIDEBAR MELHORIAS
+   CONTENT PANEL
 ========================= */
 
-.sidebar-item {
-  text-align: left;
-  font-size: 14px;
+.dashboard-content {
+  position: relative;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0,0,0,0.78),
+      rgba(8,8,8,0.92)
+    );
+
+  border:
+    1px solid rgba(255,255,255,0.06);
+
+  border-radius: 18px;
+
+  padding: 28px;
+
+  backdrop-filter: blur(10px);
+
+  overflow: hidden;
 }
 
-.sidebar-item:hover {
-  border-color: #3b82f6;
-  box-shadow: 0 0 6px rgba(59, 130, 246, 0.4);
+/* TOP GLOW */
+
+.dashboard-content::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(59,130,246,0.55),
+      transparent
+    );
+}
+
+/* TITLE */
+
+.dashboard-content h1 {
+  font-size: 1.8rem;
+
+  font-weight: 700;
+
+  margin-bottom: 10px;
+
+  letter-spacing: 1px;
+}
+
+/* TEXT */
+
+.dashboard-content p {
+  color: rgba(255,255,255,0.65);
+
+  line-height: 1.7;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 980px) {
+
+  .dashboard-wrapper {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+
+    border-right: none;
+
+    border-bottom:
+      1px solid rgba(255,255,255,0.06);
+  }
+
+  .dashboard-main {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 640px) {
+
+  .status-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar-item {
+    font-size: 0.9rem;
+  }
+
+  .dashboard-content {
+    padding: 22px;
+  }
 }
