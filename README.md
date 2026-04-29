@@ -1,6 +1,6 @@
 # Kranium Dashboard
 
-Sistema visual cyberpunk industrial desenvolvido com:
+Sistema desenvolvido com:
 
 - Next.js
 - React
@@ -18,7 +18,7 @@ Projeto focado em:
 - responsividade
 - painéis de monitoramento
 - dashboards operacionais
-
+- Auditoria de projetos internos
 ---
 
 # Estrutura Visual
@@ -26,12 +26,12 @@ Projeto focado em:
 O dashboard utiliza:
 
 - fundo preto profundo
-- grid estilo Excel/cyber
+- grid estilo Excel
 - iluminação neon azul/vermelha
 - glassmorphism leve
 - componentes industriais
 - hierarquia visual limpa
-
+- Arquitetura de sistema baseada em auditorias
 ---
 
 # Tecnologias
@@ -43,17 +43,12 @@ O dashboard utiliza:
 - TailwindCSS
 
 ---
+Estrutura ->
 
-# Estrutura do Projeto
+Dashboard - pagina, css.
+Page - pagina, css, layout.
+Login - pagina, css.
 
-```txt
-app/
- ├── dashboard/
- │    ├── page.tsx
- │    ├── dashboard.css
- │
- ├── layout.tsx
- ├── globals.css
 ```
 
 ---
@@ -74,7 +69,6 @@ Menu lateral com:
 
 ### Características
 
-- hover neon
 - blur industrial
 - animação suave
 - responsividade
@@ -107,11 +101,7 @@ Cards dinâmicos para:
 - gráficos
 - tabelas
 - ETL
-- monitoramento
 - métricas
-- telemetria
-- integração IoT
-- análise em tempo real
 
 ---
 
@@ -178,10 +168,8 @@ A interface foi desenhada para expansão futura:
 
 - integração com APIs
 - WebSocket
-- MQTT
 - monitoramento em tempo real
 - IA analítica
-- sensores
 - dashboards administrativos
 - controle operacional
 
@@ -209,7 +197,6 @@ Construir uma plataforma visual para:
 - monitoramento
 - telemetria
 - análise operacional
-- processamento de eventos em tempo real
 
 ---
 
@@ -249,8 +236,6 @@ Planejado para integração com:
 - WebSocket
 - MQTT
 - IA analítica
-- reconhecimento de eventos
-- sensores industriais
 - monitoramento distribuído
 - dashboards executivos
 
