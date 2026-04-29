@@ -1,36 +1,261 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kranium Dashboard
 
-## Getting Started
+Sistema visual cyberpunk industrial desenvolvido com:
 
-First, run the development server:
+- Next.js
+- React
+- TypeScript
+- TailwindCSS
+- CSS customizado
+
+## Arquitetura
+
+Projeto focado em:
+
+- visual corporativo futurista
+- interface escura estilo terminal/industrial
+- identidade visual neon
+- responsividade
+- painéis de monitoramento
+- dashboards operacionais
+
+---
+
+# Estrutura Visual
+
+O dashboard utiliza:
+
+- fundo preto profundo
+- grid estilo Excel/cyber
+- iluminação neon azul/vermelha
+- glassmorphism leve
+- componentes industriais
+- hierarquia visual limpa
+
+---
+
+# Tecnologias
+
+- Next.js App Router
+- React
+- TypeScript
+- CSS Modules / CSS puro
+- TailwindCSS
+
+---
+
+# Estrutura do Projeto
+
+```txt
+app/
+ ├── dashboard/
+ │    ├── page.tsx
+ │    ├── dashboard.css
+ │
+ ├── layout.tsx
+ ├── globals.css
+```
+
+---
+
+# Funcionalidades
+
+## Sidebar Inteligente
+
+Menu lateral com:
+
+- Dashboard
+- Solicitações
+- Tratativas
+- Financeiro
+- Usuários
+- Gráficos
+- Configurações
+
+### Características
+
+- hover neon
+- blur industrial
+- animação suave
+- responsividade
+
+---
+
+## Status Cards
+
+Cards dinâmicos para:
+
+- Pendentes
+- Em andamento
+- Finalizadas
+- Problemas
+
+### Recursos dos Cards
+
+- glow individual
+- cor temática
+- hover animation
+- seleção ativa
+- contador dinâmico
+
+---
+
+## Painel Central
+
+Área preparada para:
+
+- gráficos
+- tabelas
+- ETL
+- monitoramento
+- métricas
+- telemetria
+- integração IoT
+- análise em tempo real
+
+---
+
+# Responsividade
+
+## Desktop
+
+- sidebar fixa
+- grid horizontal
+- cards expandidos
+
+## Tablet
+
+- espaçamento reduzido
+- reorganização de cards
+
+## Mobile
+
+- sidebar empilhada
+- cards verticais
+- layout fluido
+
+---
+
+# Tema Visual
+
+## Fundo
+
+Grid cyber semelhante a:
+
+- planilhas
+- sistemas industriais
+- softwares de monitoramento
+- centros operacionais
+
+---
+
+## Paleta
+
+| Cor | Uso |
+|---|---|
+| Azul | sistemas ativos |
+| Vermelho | alertas/problemas |
+| Verde | finalizados |
+| Amarelo | processamento |
+
+---
+
+# Performance
+
+O projeto utiliza:
+
+- renderização otimizada
+- CSS leve
+- baixo uso de animações pesadas
+- blur moderado
+- sombras GPU-friendly
+
+---
+
+# Arquitetura de Expansão
+
+A interface foi desenhada para expansão futura:
+
+- integração com APIs
+- WebSocket
+- MQTT
+- monitoramento em tempo real
+- IA analítica
+- sensores
+- dashboards administrativos
+- controle operacional
+
+---
+
+# Estrutura do Estado
+
+```ts
+type Status =
+  | "pending"
+  | "progress"
+  | "done"
+  | "problem";
+```
+
+---
+
+# Objetivo do Projeto
+
+Construir uma plataforma visual para:
+
+- automação
+- IoT
+- inteligência artificial
+- monitoramento
+- telemetria
+- análise operacional
+- processamento de eventos em tempo real
+
+---
+
+# Execução
+
+## Instalar Dependências
+
+```bash
+npm install
+```
+
+---
+
+## Executar Projeto
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+# Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+# Futuras Expansões
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Planejado para integração com:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Spring Boot
+- SQL Server
+- PostgreSQL
+- WebSocket
+- MQTT
+- IA analítica
+- reconhecimento de eventos
+- sensores industriais
+- monitoramento distribuído
+- dashboards executivos
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# Licença
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Projeto proprietário — Kranium SLU.
